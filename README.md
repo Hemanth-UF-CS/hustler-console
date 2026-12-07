@@ -3,7 +3,8 @@
 Personal dashboard for the job hunt — pace bar, day ribbon, APS / DSA /
 behavioral / system design tracks, a Passion research workspace, and a 45-min
 think timer. Built with React 19, Vite 6, Tailwind v4, Dexie (IndexedDB),
-Zustand and react-router. Installable as a PWA.
+Zustand and react-router. Local-only mode keeps data on the device.
+Loading or reloading the app requires access to the deployed site.
 
 The app ships in **two modes**:
 
@@ -19,7 +20,7 @@ gets their own private rows, and can use the app from any device.
 ## Run it
 
 ```bash
-npm install
+npm ci
 npm run dev
 ```
 
@@ -36,6 +37,7 @@ Hosted on GitHub Pages at `https://<user>.github.io/hustler-console/` once the w
 - `build` — production build to `dist/`
 - `preview` — serve the build locally
 - `lint` — eslint
+- `test` — local calendar-day regression tests (Node 22)
 
 ## Data
 
@@ -64,4 +66,4 @@ If you fork, change the `repo` constant in `vite.config.ts` to match your repo n
 
 ## License
 
-Personal use. No license attached.
+MIT. See [LICENSE](LICENSE).

@@ -1,4 +1,4 @@
-import { format } from 'date-fns'
+import { format, subDays } from 'date-fns'
 
 /**
  * Local log of completed focus sessions. Kept in localStorage so the
@@ -85,7 +85,7 @@ export function lastNDaysMinutes(
   for (const e of log) byDay.set(e.date, (byDay.get(e.date) ?? 0) + e.minutes)
   const out: { date: string; minutes: number }[] = []
   for (let i = n - 1; i >= 0; i--) {
-    const d = new Date(now.getTime() - i * 86400000)
+    const d = subDays(now, i)
     const key = format(d, 'yyyy-MM-dd')
     out.push({ date: key, minutes: byDay.get(key) ?? 0 })
   }
@@ -105,11 +105,11 @@ export function focusStreakDays(
   let streak = 0
   let cursor = new Date(now)
   if (!days.has(format(cursor, 'yyyy-MM-dd'))) {
-    cursor = new Date(cursor.getTime() - 86400000)
+    cursor = subDays(cursor, 1)
   }
   while (days.has(format(cursor, 'yyyy-MM-dd'))) {
     streak++
-    cursor = new Date(cursor.getTime() - 86400000)
+    cursor = subDays(cursor, 1)
   }
   return streak
 }

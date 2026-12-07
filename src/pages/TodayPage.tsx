@@ -1,4 +1,4 @@
-import { format } from 'date-fns'
+import { format, subDays } from 'date-fns'
 import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import {
@@ -146,7 +146,7 @@ export function TodayPage() {
     for (const p of dsaProblems) counts.set(p.date, (counts.get(p.date) ?? 0) + 1)
     const out: number[] = []
     for (let i = 13; i >= 0; i--) {
-      const d = new Date(tick.getTime() - i * 86400000)
+      const d = subDays(tick, i)
       out.push(counts.get(format(d, 'yyyy-MM-dd')) ?? 0)
     }
     return out
@@ -158,7 +158,7 @@ export function TodayPage() {
       counts.set(p.date, (counts.get(p.date) ?? 0) + 1)
     const out: number[] = []
     for (let i = 13; i >= 0; i--) {
-      const d = new Date(tick.getTime() - i * 86400000)
+      const d = subDays(tick, i)
       out.push(counts.get(format(d, 'yyyy-MM-dd')) ?? 0)
     }
     return out
