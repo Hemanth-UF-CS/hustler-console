@@ -7,6 +7,7 @@ import {
   parseISO,
   startOfDay,
   startOfISOWeek,
+  subDays,
 } from 'date-fns'
 import type { Application } from '../db/types'
 
@@ -35,15 +36,15 @@ export function computeApplicationStreak(
   }
 
   let streak = 0
-  let cursor = startOfDay(today)
-  cursor = new Date(cursor.getTime() - 24 * 60 * 60 * 1000)
+  if (dailyMin <= 0) return 0
+  let cursor = subDays(today, 1)
 
   while (true) {
     const key = format(cursor, 'yyyy-MM-dd')
     const c = counts.get(key) ?? 0
     if (c >= dailyMin) streak += 1
     else break
-    cursor = new Date(cursor.getTime() - 24 * 60 * 60 * 1000)
+    cursor = subDays(cursor, 1)
   }
   return streak
 }
@@ -60,7 +61,7 @@ export function rollingAvgLastNDays(
 
   let sum = 0
   for (let i = 0; i < n; i++) {
-    const d = new Date(startOfDay(today).getTime() - i * 86400000)
+    const d = subDays(today, i)
     const key = format(d, 'yyyy-MM-dd')
     sum += counts.get(key) ?? 0
   }
@@ -99,7 +100,7 @@ export function lastNSparkDays(
 
   const out: SparkDay[] = []
   for (let i = n - 1; i >= 0; i--) {
-    const d = new Date(startOfDay(today).getTime() - i * 86400000)
+    const d = subDays(today, i)
     const key = format(d, 'yyyy-MM-dd')
     const count = counts.get(key) ?? 0
     let band: SparkDay['band']

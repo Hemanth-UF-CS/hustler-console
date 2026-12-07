@@ -1,4 +1,4 @@
-import { format } from 'date-fns'
+import { format, subDays } from 'date-fns'
 import { useMemo } from 'react'
 import { useApplicationsHybrid, useSettingsRowHybrid, useTasksHybrid } from '../cloud/hybridData'
 import { FunnelMini, HeatLegend, HeatStrip } from '../components/charts'
@@ -42,7 +42,7 @@ export function AnalyticsPage() {
   const tasksWeek = useMemo(() => {
     const out: { date: string; count: number }[] = []
     for (let i = 6; i >= 0; i--) {
-      const d = new Date(now.getTime() - i * 86400000)
+      const d = subDays(now, i)
       const key = format(d, 'yyyy-MM-dd')
       out.push({ date: key, count: doneByDay.get(key) ?? 0 })
     }
