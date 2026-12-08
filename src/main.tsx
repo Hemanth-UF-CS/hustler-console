@@ -6,13 +6,15 @@ import App from './App.tsx'
 
 void ensureDefaults()
 
-// We no longer ship a service worker. Proactively unregister any worker a
-// previous build may have installed so returning visitors don't get stuck on
-// a stale cached version of the app.
+// Older builds registered a worker at the app's Vite base URL.
 if ('serviceWorker' in navigator) {
+  const appScope = new URL(import.meta.env.BASE_URL, window.location.href).href
   void navigator.serviceWorker
-    .getRegistrations()
-    .then((regs) => regs.forEach((r) => void r.unregister()))
+    .getRegistration(appScope)
+    .then((registration) => {
+      if (registration?.scope === appScope) return registration.unregister()
+      return undefined
+    })
     .catch(() => undefined)
 }
 
